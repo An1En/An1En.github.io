@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js theme-dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,10 @@
 <meta name="twitter:title" content="Four small bugs, one root shell — Anlen Jeban">
 <meta name="twitter:description" content="An IDOR, an unrestricted upload, hardcoded database credentials, and a SUID PATH hijack — a clean Linux chain from guest to root.">
 <meta name="twitter:image" content="https://an1en.github.io/og.png">
+<meta name="twitter:site" content="@4n1En">
+<meta name="twitter:creator" content="@4n1En">
 <meta property="article:published_time" content="2026-06-07">
+
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/favicon-192.png">
@@ -28,7 +31,7 @@
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');setTimeout(function(){document.documentElement.classList.add('is-ready')},1400);</script>
 </head>
-<body>
+<body class="theme-dark case-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="wrap header-inner">
@@ -54,31 +57,29 @@
 </header>
 <main id="main">
 
-<header class="case-header wrap">
-  <div>
-    <p class="case-breadcrumb"><a href="../">Case files</a> / HackTheBox: Oopsie</p>
-    <h1 class="case-header__title">Four small bugs, one root shell</h1>
-    <p class="case-header__summary">Oopsie is a retired Linux box with three distinct vulnerability classes in a logical chain. None of them required exploit development. All of them required reading the application carefully.</p>
-    <dl class="case-meta">
-      <div><dt>Date</dt><dd>June 2026</dd></div>
-      <div><dt>Time</dt><dd>1h 15m</dd></div>
-      <div><dt>Platform</dt><dd>HackTheBox</dd></div>
-      <div><dt>Result</dt><dd>Rooted · +250 XP</dd></div>
-    </dl>
-  </div>
-  <figure class="case-header__media">
-    <img src="../../assets/img/writeups/oopsie-1.webp" alt="Tmap scanning the HackTheBox Oopsie machine." width="1024" height="706" loading="eager" decoding="async">
-    <figcaption>Tmap scanning Oopsie: SSH on 22, HTTP on 80.</figcaption>
-  </figure>
-</header>
+<article class="post">
+  <div class="post-shell wrap">
+    <header class="post-head" data-reveal>
+      <h1 class="post-title">Four small bugs, one root shell</h1>
+      <p class="post-deck">Oopsie is a retired Linux box with three distinct vulnerability classes in a logical chain. None of them required exploit development. All of them required reading the application carefully.</p>
+      <div class="post-dateline">
+        <time datetime="2026-06-07">June 2026</time>
+        <span>HackTheBox</span>
+        <span>1h 15m</span>
+        <span class="post-dateline__result">Rooted · +250 XP</span>
+      </div>
+      <ul class="post-tags" aria-label="Tags"><li>hackthebox</li><li>linux</li><li>web</li><li>privilege-escalation</li></ul>
+    </header>
 
-<section class="attack wrap" data-attack aria-labelledby="attack-title">
-  <h2 id="attack-title">The path.</h2>
-  <p class="attack__lead">7 stages. Select one to see what it gave me and the command that produced it.</p>
-  <div class="attack__stages" role="tablist" aria-label="Attack stages">
-    <button class="attack__stage" type="button" role="tab" id="stage-1" aria-controls="panel-1" aria-selected="true" tabindex="0" data-stage>Tmap scan</button><button class="attack__stage" type="button" role="tab" id="stage-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-stage>Gobuster</button><button class="attack__stage" type="button" role="tab" id="stage-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-stage>Guest session</button><button class="attack__stage" type="button" role="tab" id="stage-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-stage>Cookie tamper</button><button class="attack__stage" type="button" role="tab" id="stage-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-stage>Reverse shell</button><button class="attack__stage" type="button" role="tab" id="stage-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" data-stage>Hardcoded creds</button><button class="attack__stage" type="button" role="tab" id="stage-7" aria-controls="panel-7" aria-selected="false" tabindex="-1" data-stage>PATH hijack</button>
-  </div>
-  <div class="attack__panel" role="tabpanel" id="panel-1" aria-labelledby="stage-1" data-stage-panel><div><h3>Two ports, two ways in</h3><p>Tmap wrapped the initial Nmap scan and parsed the result: OpenSSH 7.6p1 on 22, Apache 2.4.29 on 80. The web service was the obvious surface.</p><p class="attack__gain">Gain: attack surface</p></div><pre><code>tmap
+    <aside class="post-rail"><nav class="toc" aria-label="On this page"><h2>Contents</h2><ul><li><a href="#overview">Overview</a></li><li><a href="#1-port-scanning-with-tmap">1. Port Scanning with Tmap</a></li><li><a href="#2-web-enumeration-with-gobuster">2. Web Enumeration with Gobuster</a></li><li><a href="#3-login-page-guest-access">3. Login Page — Guest Access</a></li><li><a href="#4-idor-escalating-from-guest-to-admin">4. IDOR: Escalating from Guest to Admin</a></li><li><a href="#5-file-upload-uploading-a-php-reverse-shell">5. File Upload: Uploading a PHP Reverse Shell</a></li><li><a href="#6-catching-the-shell-as-www-data">6. Catching the Shell as www-data</a></li><li><a href="#7-lateral-movement-hardcoded-credentials-robert">7. Lateral Movement: Hardcoded Credentials → robert</a></li><li><a href="#8-privilege-escalation-path-hijacking">8. Privilege Escalation — PATH Hijacking</a></li><li><a href="#9-machine-solved">9. Machine Solved</a></li><li><a href="#lessons-learned-mitigation">Lessons Learned &amp; Mitigation</a></li><li><a href="#summary">Summary</a></li></ul></nav></aside>
+    <div class="post-content">
+      <section class="attack post-attack" data-attack aria-labelledby="attack-title">
+        <h2 id="attack-title">Path at a glance</h2>
+        <p class="attack__lead">7 stages, in order. Select one to see what it gave me and the command that produced it.</p>
+        <div class="attack__stages" role="tablist" aria-label="Attack stages">
+          <button class="attack__stage" type="button" role="tab" id="stage-1" aria-controls="panel-1" aria-selected="true" tabindex="0" data-stage>Tmap scan</button><button class="attack__stage" type="button" role="tab" id="stage-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-stage>Gobuster</button><button class="attack__stage" type="button" role="tab" id="stage-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-stage>Guest session</button><button class="attack__stage" type="button" role="tab" id="stage-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-stage>Cookie tamper</button><button class="attack__stage" type="button" role="tab" id="stage-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-stage>Reverse shell</button><button class="attack__stage" type="button" role="tab" id="stage-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" data-stage>Hardcoded creds</button><button class="attack__stage" type="button" role="tab" id="stage-7" aria-controls="panel-7" aria-selected="false" tabindex="-1" data-stage>PATH hijack</button>
+        </div>
+        <div class="attack__panel" role="tabpanel" id="panel-1" aria-labelledby="stage-1" data-stage-panel><div><h3>Two ports, two ways in</h3><p>Tmap wrapped the initial Nmap scan and parsed the result: OpenSSH 7.6p1 on 22, Apache 2.4.29 on 80. The web service was the obvious surface.</p><p class="attack__gain">Gain: attack surface</p></div><pre><code>tmap
 # target 10.129.42.28
 # 22/tcp open ssh  OpenSSH 7.6p1
 # 80/tcp open http Apache httpd 2.4.29</code></pre></div><div class="attack__panel" role="tabpanel" id="panel-2" aria-labelledby="stage-2" data-stage-panel hidden><div><h3>A login portal behind a CDN path</h3><p>A directory brute force surfaced /cdn-cgi/login/ and the usual static directories. The login page offered a guest option, which required no credentials at all.</p><p class="attack__gain">Gain: login portal</p></div><pre><code>gobuster dir -u http://10.129.42.28 \
@@ -92,15 +93,18 @@ su - robert</code></pre></div><div class="attack__panel" role="tabpanel" id="pan
 echo &#x27;/bin/sh&#x27; &gt; /tmp/cat
 chmod +x /tmp/cat
 bugtracker</code></pre></div>
-</section>
+      </section>
 
-<div class="case-layout wrap">
-  <aside class="case-aside"><nav class="toc" aria-label="On this page"><h2>Contents</h2><ul><li><a href="#overview">Overview</a></li><li><a href="#1-port-scanning-with-tmap">1. Port Scanning with Tmap</a></li><li><a href="#2-web-enumeration-with-gobuster">2. Web Enumeration with Gobuster</a></li><li><a href="#3-login-page-guest-access">3. Login Page — Guest Access</a></li><li><a href="#4-idor-escalating-from-guest-to-admin">4. IDOR: Escalating from Guest to Admin</a></li><li><a href="#5-file-upload-uploading-a-php-reverse-shell">5. File Upload: Uploading a PHP Reverse Shell</a></li><li><a href="#6-catching-the-shell-as-www-data">6. Catching the Shell as www-data</a></li><li><a href="#7-lateral-movement-hardcoded-credentials-robert">7. Lateral Movement: Hardcoded Credentials → robert</a></li><li><a href="#8-privilege-escalation-path-hijacking">8. Privilege Escalation — PATH Hijacking</a></li><li><a href="#9-machine-solved">9. Machine Solved</a></li><li><a href="#lessons-learned-mitigation">Lessons Learned &amp; Mitigation</a></li><li><a href="#summary">Summary</a></li></ul></nav></aside>
-  <article>
-    <details class="toc-mobile"><summary>Contents</summary><nav class="toc" aria-label="On this page"><h2>Contents</h2><ul><li><a href="#overview">Overview</a></li><li><a href="#1-port-scanning-with-tmap">1. Port Scanning with Tmap</a></li><li><a href="#2-web-enumeration-with-gobuster">2. Web Enumeration with Gobuster</a></li><li><a href="#3-login-page-guest-access">3. Login Page — Guest Access</a></li><li><a href="#4-idor-escalating-from-guest-to-admin">4. IDOR: Escalating from Guest to Admin</a></li><li><a href="#5-file-upload-uploading-a-php-reverse-shell">5. File Upload: Uploading a PHP Reverse Shell</a></li><li><a href="#6-catching-the-shell-as-www-data">6. Catching the Shell as www-data</a></li><li><a href="#7-lateral-movement-hardcoded-credentials-robert">7. Lateral Movement: Hardcoded Credentials → robert</a></li><li><a href="#8-privilege-escalation-path-hijacking">8. Privilege Escalation — PATH Hijacking</a></li><li><a href="#9-machine-solved">9. Machine Solved</a></li><li><a href="#lessons-learned-mitigation">Lessons Learned &amp; Mitigation</a></li><li><a href="#summary">Summary</a></li></ul></nav></details>
-    <div class="prose">
-      <h2 id="overview">Overview</h2>
+      <details class="toc-mobile"><summary>Contents</summary><nav class="toc" aria-label="On this page"><h2>Contents</h2><ul><li><a href="#overview">Overview</a></li><li><a href="#1-port-scanning-with-tmap">1. Port Scanning with Tmap</a></li><li><a href="#2-web-enumeration-with-gobuster">2. Web Enumeration with Gobuster</a></li><li><a href="#3-login-page-guest-access">3. Login Page — Guest Access</a></li><li><a href="#4-idor-escalating-from-guest-to-admin">4. IDOR: Escalating from Guest to Admin</a></li><li><a href="#5-file-upload-uploading-a-php-reverse-shell">5. File Upload: Uploading a PHP Reverse Shell</a></li><li><a href="#6-catching-the-shell-as-www-data">6. Catching the Shell as www-data</a></li><li><a href="#7-lateral-movement-hardcoded-credentials-robert">7. Lateral Movement: Hardcoded Credentials → robert</a></li><li><a href="#8-privilege-escalation-path-hijacking">8. Privilege Escalation — PATH Hijacking</a></li><li><a href="#9-machine-solved">9. Machine Solved</a></li><li><a href="#lessons-learned-mitigation">Lessons Learned &amp; Mitigation</a></li><li><a href="#summary">Summary</a></li></ul></nav></details>
+
+      <div class="prose prose--intro">
+        <h2 id="overview">Overview</h2>
 <p>Oopsie is a beginner-friendly Linux machine on HackTheBox that walks you through three distinct vulnerability classes in a logical, real-world chain.</p>
+        <figure class="post-lead" data-reveal><img src="../../assets/img/writeups/oopsie-1.webp" alt="Tmap scanning the HackTheBox Oopsie machine." width="1024" height="706" loading="eager" decoding="async"><figcaption>Tmap scanning Oopsie: SSH on 22, HTTP on 80.</figcaption></figure>
+      </div>
+
+      <div class="prose">
+        
 <p>The attack path follows this arc:</p>
 <ol>
 <li><strong>Broken Access Control / IDOR</strong> — A guest-level session cookie can be trivially manipulated to gain admin privileges</li>
@@ -335,38 +339,38 @@ system(&quot;cat /root/reports/...&quot;); // Vulnerable
 <blockquote>
 <p><em>Oopsie is a clean illustration of how a single weak access control can cascade into full system compromise. None of these bugs required exploit development or advanced techniques — just patient enumeration and a solid understanding of web application fundamentals.</em></p>
 </blockquote>
+      </div>
+
+      <section class="findings" aria-labelledby="findings-title">
+        <h2 id="findings-title">Findings and fixes.</h2>
+        <p class="findings__lead">What I would put in the client report: what broke, and what closes it.</p>
+        <div class="findings__grid">
+          <div><h3>What broke</h3><ul><li>The application trusted client-side cookies for role and user identity (IDOR).</li><li>The admin upload form accepted and executed PHP from the webroot.</li><li>Database credentials were hardcoded in plaintext in db.php.</li><li>The SUID bugtracker binary called cat by relative path.</li><li>The database user had more access than the application needed.</li></ul></div>
+          <div><h3>What closes it</h3><ul><li>Authorize every request against a server-side session; never trust role or user IDs from cookies.</li><li>Allowlist MIME types, randomize filenames, store uploads outside the webroot, and disable execution.</li><li>Move secrets to environment variables or a secrets manager; rotate the exposed password.</li><li>Use absolute paths in SUID binaries, drop privileges before shelling out, and audit with strings and strace.</li><li>Apply least privilege to the database account and segment the web tier.</li></ul></div>
+        </div>
+        <div class="lesson">
+          <h3>What I’d do differently</h3>
+          <p>I had root before I understood the session model. Next time I would map authentication and authorization first, then exploit. The IDOR is the finding; the cookie trick is just how I proved it.</p>
+        </div>
+        <p class="table-note">Flags and credentials are redacted. The full lab report is available on request. Originally published on <a href="https://medium.com/@anlenjeban7/hackthebox-oopsie-walkthrough-489bc2208d96" rel="noopener">Medium</a>.</p>
+      </section>
+
+      <a class="next-case" href="../ad-rts-telecom-inc/">
+        <div>
+          <p class="next-case__title">Eight stages to Domain Admin</p>
+        </div>
+        <span class="next-case__arrow" aria-hidden="true">→</span>
+      </a>
     </div>
-
-    <section class="findings" aria-labelledby="findings-title">
-      <h2 id="findings-title">Findings and fixes.</h2>
-      <p class="findings__lead">What I would put in the client report: what broke, and what closes it.</p>
-      <div class="findings__grid">
-        <div><h3>What broke</h3><ul><li>The application trusted client-side cookies for role and user identity (IDOR).</li><li>The admin upload form accepted and executed PHP from the webroot.</li><li>Database credentials were hardcoded in plaintext in db.php.</li><li>The SUID bugtracker binary called cat by relative path.</li><li>The database user had more access than the application needed.</li></ul></div>
-        <div><h3>What closes it</h3><ul><li>Authorize every request against a server-side session; never trust role or user IDs from cookies.</li><li>Allowlist MIME types, randomize filenames, store uploads outside the webroot, and disable execution.</li><li>Move secrets to environment variables or a secrets manager; rotate the exposed password.</li><li>Use absolute paths in SUID binaries, drop privileges before shelling out, and audit with strings and strace.</li><li>Apply least privilege to the database account and segment the web tier.</li></ul></div>
-      </div>
-      <div class="lesson">
-        <h3>What I’d do differently</h3>
-        <p>I had root before I understood the session model. Next time I would map authentication and authorization first, then exploit. The IDOR is the finding; the cookie trick is just how I proved it.</p>
-      </div>
-      <p class="table-note">Flags and credentials are redacted. The full lab report is available on request. Originally published on <a href="https://medium.com/@anlenjeban7/hackthebox-oopsie-walkthrough-489bc2208d96" rel="noopener">Medium</a>.</p>
-    </section>
-
-    <a class="next-case" href="../ad-rts-telecom-inc/">
-      <div>
-        <p class="next-case__label">Next case file</p>
-        <p class="next-case__title">Eight stages to Domain Admin</p>
-      </div>
-      <span class="next-case__arrow" aria-hidden="true">→</span>
-    </a>
-  </article>
-</div>
+  </div>
+</article>
 
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
       <a class="footer-name" href="../../">Anlen Jeban</a>
-      <p>Active Directory red team specialist. Chennai, India.</p>
+      <p>Red team and offensive security researcher. Chennai, India.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="../../writing/">Case files</a>
