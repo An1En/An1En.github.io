@@ -1,6 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#050408" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b58aff"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Void black base -->
   <rect width="64" height="64" fill="#050408"/>
-  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#b58aff" stroke-width="3"/>
-  <rect x="6" y="6" width="52" height="52" fill="#4c1d95" fill-opacity="0.35"/>
-  <text x="32" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#f4f1fb">A</text>
+  <rect width="64" height="64" fill="url(#glow)"/>
+
+  <!-- Inner terminal box -->
+  <rect x="9" y="9" width="46" height="46" fill="#0c0814" stroke="#4c1d95" stroke-width="1.5"/>
+  <!-- Top terminal title strip -->
+  <rect x="9" y="9" width="46" height="8" fill="#171029"/>
+  <rect x="13" y="12" width="3" height="2" fill="#b58aff"/>
+  <rect x="18" y="12" width="3" height="2" fill="#7c3aed"/>
+  <rect x="40" y="12" width="11" height="2" fill="#5b21b6"/>
+
+  <!-- Outer targeting brackets -->
+  <path d="M4 16 V4 H16 M48 4 H60 V16 M60 48 V60 H48 M16 60 H4 V48" fill="none" stroke="url(#accent)" stroke-width="3" stroke-linecap="square"/>
+
+  <!-- Hacker prompt chevron > -->
+  <path d="M17 26 L29 34.5 L17 43" fill="none" stroke="#b58aff" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Cursor block _ -->
+  <rect x="33" y="40" width="14" height="4.5" fill="#f4f1fb"/>
+
+  <!-- Starlight 4-point node (nod to mainwallpaper.png) -->
+  <path d="M44 21 L45.3 25 L49.3 26.3 L45.3 27.6 L44 31.6 L42.7 27.6 L38.7 26.3 L42.7 25 Z" fill="#f4f1fb"/>
 </svg>
