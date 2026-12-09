@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case files — Anlen Jeban</title>
-<meta name="description" content="Active Directory, OSINT, and web exploitation case files from labs, competitions, and retired machines. Path, evidence, findings, fix.">
+<title>Writeups — Anlen Jeban</title>
+<meta name="description" content="Active Directory, OSINT, and web exploitation writeups from labs, competitions, and retired machines. Path, evidence, findings, fix.">
 
 <link rel="canonical" href="https://an1en.github.io/writing/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anlen Jeban">
-<meta property="og:title" content="Case files — Anlen Jeban">
-<meta property="og:description" content="Active Directory, OSINT, and web exploitation case files from labs, competitions, and retired machines. Path, evidence, findings, fix.">
+<meta property="og:title" content="Writeups — Anlen Jeban">
+<meta property="og:description" content="Active Directory, OSINT, and web exploitation writeups from labs, competitions, and retired machines. Path, evidence, findings, fix.">
 <meta property="og:url" content="https://an1en.github.io/writing/">
 <meta property="og:image" content="https://an1en.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Case files — Anlen Jeban">
-<meta name="twitter:description" content="Active Directory, OSINT, and web exploitation case files from labs, competitions, and retired machines. Path, evidence, findings, fix.">
+<meta name="twitter:title" content="Writeups — Anlen Jeban">
+<meta name="twitter:description" content="Active Directory, OSINT, and web exploitation writeups from labs, competitions, and retired machines. Path, evidence, findings, fix.">
 <meta name="twitter:image" content="https://an1en.github.io/og.png">
 <meta name="twitter:site" content="@4n1En">
 <meta name="twitter:creator" content="@4n1En">
@@ -37,7 +37,7 @@
   <div class="wrap header-inner">
     <a class="wordmark" href="../">ANLEN JEBAN</a>
     <nav class="nav" aria-label="Primary">
-      <a href="../writing/" aria-current="page">Case files</a>
+      <a href="../writing/" aria-current="page">Writeups</a>
       <a href="../projects/">Projects</a>
       <a href="../about/">About</a>
     </nav>
@@ -46,7 +46,7 @@
       <summary class="menu__summary">Menu</summary>
       <div class="menu__panel">
         <nav aria-label="Mobile">
-          <a href="../writing/">Case files</a>
+          <a href="../writing/">Writeups</a>
           <a href="../projects/">Projects</a>
           <a href="../about/">About</a>
           <a href="mailto:anlenjeban7@gmail.com">Get in touch</a>
@@ -58,20 +58,123 @@
 <main id="main">
 
 <section class="page-intro wrap">
-  <h1 class="page-title">Field notes from the lab.</h1>
-  <p class="page-lead">Long-form case files: the path, the commands, the dead ends, and the fix. Secrets and flags are redacted.</p>
-  <p class="page-note">Three case files. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
+  <p class="page-eyebrow">Labs, CTFs &amp; Active Directory</p>
+  <h1 class="page-title">Writeups.</h1>
+  <p class="page-lead">Full attack chains from initial foothold to Domain Admin or root — paths, commands, evidence, and remediation.</p>
+  <p class="page-note">Three writeups. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
 </section>
 
-<section class="section" aria-label="Case files">
-  <div class="wrap"><div class="work-list"><a class="work-item" href="cloudsek-ctf-2026/" data-reveal><div><h2 class="work-item__title">A username, a Host header, an admin</h2><p class="work-item__desc">Two CloudSEK CTF tasks: attribute a threat actor from one screenshot, then chain a debug leak and a poisoned password reset into admin access.</p><p class="work-item__meta">CloudSEK Hiring CTF · August 2026 · 2h 45m · 8th globally · 300 points</p></div><span class="work-item__arrow" aria-hidden="true">→</span></a><a class="work-item" href="ad-rts-telecom-inc/" data-reveal><div><h2 class="work-item__title">Eight stages to Domain Admin</h2><p class="work-item__desc">Anonymous LDAP, AS-REP roasting, pass-the-hash, GodPotato, DCSync, ESC1, and ESXi — the full AD-RTS telecom lab chain, written as a report.</p><p class="work-item__meta">Cyberwarfare Labs · July 2026 · 6h 40m · AD-RTS lab · Domain Admin</p></div><span class="work-item__arrow" aria-hidden="true">→</span></a><a class="work-item" href="hackthebox-oopsie/" data-reveal><div><h2 class="work-item__title">Four small bugs, one root shell</h2><p class="work-item__desc">An IDOR, an unrestricted upload, hardcoded database credentials, and a SUID PATH hijack — a clean Linux chain from guest to root.</p><p class="work-item__meta">HackTheBox · June 2026 · 1h 15m · Rooted · +250 XP</p></div><span class="work-item__arrow" aria-hidden="true">→</span></a></div></div>
+<section class="section" aria-label="Writeups" style="padding-top: clamp(24px, 4vw, 48px);">
+  <div class="wrap">
+    <div class="writeup-filters" data-writeup-filters role="group" aria-label="Filter writeups by category">
+      <button type="button" class="writeup-filter" data-filter="all" aria-pressed="true">All (3)</button>
+      <button type="button" class="writeup-filter" data-filter="ad" aria-pressed="false">Active Directory</button>
+      <button type="button" class="writeup-filter" data-filter="ctf" aria-pressed="false">Web &amp; OSINT</button>
+      <button type="button" class="writeup-filter" data-filter="linux" aria-pressed="false">Linux</button>
+    </div>
+
+    <div class="writeup-grid">
+      <article class="writeup-card" data-writeup-card data-category="ad" data-reveal>
+        <a class="writeup-card__hit" href="ad-rts-telecom-inc/" aria-labelledby="wu-ad-rts"></a>
+        <div class="writeup-card__cover">
+          <img src="../assets/img/writeups/ad-rts-cert.webp" alt="AD-RTS Telecom Inc Active Directory attack chain cover" width="1054" height="742" loading="eager" decoding="async">
+          <div class="writeup-card__overlay">
+            <span class="writeup-card__result">Domain Admin · 8 stages</span>
+            <span class="writeup-card__arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+        <header class="writeup-card__head">
+          <span class="writeup-card__issuer">Cyberwarfare Labs</span>
+          <span class="writeup-card__badges">
+            <span class="writeup-badge">Windows AD</span>
+            <span class="writeup-badge writeup-badge--accent">AD-RTS</span>
+          </span>
+        </header>
+        <h2 class="writeup-card__title" id="wu-ad-rts">Eight stages to Domain Admin</h2>
+        <p class="writeup-card__desc">Anonymous LDAP, AS-REP roasting, pass-the-hash, GodPotato, DCSync, ESC1, and ESXi — the full AD-RTS telecom lab chain, written as a report.</p>
+        <footer class="writeup-card__foot">
+          <ul class="writeup-card__tags" role="list">
+            <li>#active-directory</li>
+            <li>#adcs</li>
+            <li>#dcsync</li>
+          </ul>
+          <div class="writeup-card__meta">
+            <time datetime="2026-07-31">July 2026</time>
+            <span>6h 40m</span>
+          </div>
+        </footer>
+      </article>
+
+      <article class="writeup-card" data-writeup-card data-category="ctf" data-reveal>
+        <a class="writeup-card__hit" href="cloudsek-ctf-2026/" aria-labelledby="wu-cloudsek"></a>
+        <div class="writeup-card__cover">
+          <img src="../assets/img/writeups/writeup-9-12.webp" alt="CloudSEK CTF admin panel takeover cover" width="1195" height="642" loading="eager" decoding="async">
+          <div class="writeup-card__overlay">
+            <span class="writeup-card__result">8th globally · 300 pts</span>
+            <span class="writeup-card__arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+        <header class="writeup-card__head">
+          <span class="writeup-card__issuer">CloudSEK CTF</span>
+          <span class="writeup-card__badges">
+            <span class="writeup-badge">Web &amp; OSINT</span>
+            <span class="writeup-badge writeup-badge--accent">CTF</span>
+          </span>
+        </header>
+        <h2 class="writeup-card__title" id="wu-cloudsek">A username, a Host header, an admin</h2>
+        <p class="writeup-card__desc">Two CloudSEK CTF tasks: attribute a threat actor from one screenshot, then chain a debug leak and a poisoned password reset into admin access.</p>
+        <footer class="writeup-card__foot">
+          <ul class="writeup-card__tags" role="list">
+            <li>#osint</li>
+            <li>#host-header</li>
+            <li>#takeover</li>
+          </ul>
+          <div class="writeup-card__meta">
+            <time datetime="2026-08-31">August 2026</time>
+            <span>2h 45m</span>
+          </div>
+        </footer>
+      </article>
+
+      <article class="writeup-card" data-writeup-card data-category="linux" data-reveal>
+        <a class="writeup-card__hit" href="hackthebox-oopsie/" aria-labelledby="wu-oopsie"></a>
+        <div class="writeup-card__cover">
+          <img src="../assets/img/writeups/oopsie-10.webp" alt="HackTheBox Oopsie rooted machine cover" width="1018" height="705" loading="eager" decoding="async">
+          <div class="writeup-card__overlay">
+            <span class="writeup-card__result">Rooted · +250 XP</span>
+            <span class="writeup-card__arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+        <header class="writeup-card__head">
+          <span class="writeup-card__issuer">Hack The Box</span>
+          <span class="writeup-card__badges">
+            <span class="writeup-badge">Linux</span>
+            <span class="writeup-badge writeup-badge--accent">Easy</span>
+          </span>
+        </header>
+        <h2 class="writeup-card__title" id="wu-oopsie">Oopsie</h2>
+        <p class="writeup-card__desc">An IDOR, an unrestricted upload, hardcoded database credentials, and a SUID PATH hijack — a clean Linux chain from guest to root.</p>
+        <footer class="writeup-card__foot">
+          <ul class="writeup-card__tags" role="list">
+            <li>#linux</li>
+            <li>#idor</li>
+            <li>#suid-path</li>
+          </ul>
+          <div class="writeup-card__meta">
+            <time datetime="2026-06-07">June 2026</time>
+            <span>1h 15m</span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section class="section contact" aria-labelledby="writing-contact-title">
   <div class="wrap">
     <h2 class="contact__title" id="writing-contact-title">Want the full report?</h2>
     <a class="contact__email" href="mailto:anlenjeban7@gmail.com">anlenjeban7@gmail.com</a>
-    <p class="contact__note">The published case files are redacted. The full lab reports include the raw command output, timestamps, and remediation notes.</p>
+    <p class="contact__note">The published writeups are redacted. The full lab reports include the raw command output, timestamps, and remediation notes.</p>
   </div>
 </section>
 
@@ -83,7 +186,7 @@
       <p>Red team and offensive security researcher. Chennai, India.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="../writing/">Case files</a>
+      <a href="../writing/">Writeups</a>
       <a href="../projects/">Projects</a>
       <a href="../about/">About</a>
       <a href="../feed.xml">RSS</a>

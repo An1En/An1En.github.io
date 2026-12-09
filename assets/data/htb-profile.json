@@ -1,0 +1,140 @@
+{
+  "profileUrl": "https://profile.hackthebox.com/profile/019cfb0e-4078-7246-87bb-feace4b36378?utm_medium=copy_url",
+  "profileId": "019cfb0e-4078-7246-87bb-feace4b36378",
+  "handle": "@4n1En",
+  "name": "Anlen Jeban",
+  "country": "India",
+  "rank": "Master",
+  "grade": "Grade 1 / 3",
+  "level": 61,
+  "levelXp": 939,
+  "levelXpTarget": 1852,
+  "yearlyXp": 49165,
+  "weeklyAvgXp": 2341.2,
+  "activeWeeks": 21,
+  "cptsStatus": "In progress",
+  "updatedAt": "2026-12-09T21:55:00+05:30",
+  "badges": [
+    "Rebel cracker",
+    "Master of the sea",
+    "Good things take time",
+    "Snake Charmer",
+    "You shall not (by)pass",
+    "Reach new (permission) heights"
+  ],
+  "weeklyXp": [
+    {
+      "label": "Jun 1 - Jun 7",
+      "xp": 550
+    },
+    {
+      "label": "Jun 8 - Jun 14",
+      "xp": 0
+    },
+    {
+      "label": "Jun 15 - Jun 21",
+      "xp": 1185
+    },
+    {
+      "label": "Jun 22 - Jun 28",
+      "xp": 390
+    },
+    {
+      "label": "Jun 29 - Jul 5",
+      "xp": 900
+    },
+    {
+      "label": "Jul 6 - Jul 12",
+      "xp": 0
+    },
+    {
+      "label": "Jul 13 - Jul 19",
+      "xp": 0
+    },
+    {
+      "label": "Jul 20 - Jul 26",
+      "xp": 0
+    },
+    {
+      "label": "Jul 27 - Aug 2",
+      "xp": 650
+    },
+    {
+      "label": "Aug 3 - Aug 9",
+      "xp": 1170
+    },
+    {
+      "label": "Aug 10 - Aug 16",
+      "xp": 0
+    },
+    {
+      "label": "Aug 17 - Aug 23",
+      "xp": 585
+    },
+    {
+      "label": "Aug 24 - Aug 30",
+      "xp": 0
+    },
+    {
+      "label": "Aug 31 - Sep 6",
+      "xp": 0
+    },
+    {
+      "label": "Sep 7 - Sep 13",
+      "xp": 1395
+    },
+    {
+      "label": "Sep 14 - Sep 20",
+      "xp": 5125
+    },
+    {
+      "label": "Sep 21 - Sep 27",
+      "xp": 6455
+    },
+    {
+      "label": "Sep 28 - Oct 4",
+      "xp": 820
+    },
+    {
+      "label": "Oct 5 - Oct 11",
+      "xp": 1840
+    },
+    {
+      "label": "Oct 12 - Oct 18",
+      "xp": 3360
+    },
+    {
+      "label": "Oct 19 - Oct 25",
+      "xp": 2300
+    },
+    {
+      "label": "Oct 26 - Nov 1",
+      "xp": 1655
+    },
+    {
+      "label": "Nov 2 - Nov 8",
+      "xp": 2030
+    },
+    {
+      "label": "Nov 9 - Nov 15",
+      "xp": 2000
+    },
+    {
+      "label": "Nov 16 - Nov 22",
+      "xp": 3420
+    },
+    {
+      "label": "Nov 23 - Nov 29",
+      "xp": 4120
+    },
+    {
+      "label": "Nov 30 - Dec 6",
+      "xp": 6495
+    },
+    {
+      "label": "Dec 7 - Dec 13",
+      "xp": 2720
+    }
+  ],
+  "checkedAt": "2026-12-09T22:04:14+05:30"
+}
