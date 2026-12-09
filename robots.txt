@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://an1en.github.io/sitemap.xml

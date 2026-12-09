@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case files — Anlen Jeban</title>
+<meta name="description" content="Active Directory, OSINT, and web exploitation case files from labs, competitions, and retired machines. Path, evidence, findings, fix.">
+
+<link rel="canonical" href="https://an1en.github.io/writing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anlen Jeban">
+<meta property="og:title" content="Case files — Anlen Jeban">
+<meta property="og:description" content="Active Directory, OSINT, and web exploitation case files from labs, competitions, and retired machines. Path, evidence, findings, fix.">
+<meta property="og:url" content="https://an1en.github.io/writing/">
+<meta property="og:image" content="https://an1en.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Case files — Anlen Jeban">
+<meta name="twitter:description" content="Active Directory, OSINT, and web exploitation case files from labs, competitions, and retired machines. Path, evidence, findings, fix.">
+<meta name="twitter:image" content="https://an1en.github.io/og.png">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/favicon-192.png">
+<link rel="preload" href="../assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');setTimeout(function(){document.documentElement.classList.add('is-ready')},1400);</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../">ANLEN JEBAN</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../writing/" aria-current="page">Case files</a>
+      <a href="../projects/">Projects</a>
+      <a href="../about/">About</a>
+    </nav>
+    <a class="btn header-cta" href="mailto:anlenjeban7@gmail.com">Get in touch</a>
+    <details class="menu">
+      <summary class="menu__summary">Menu</summary>
+      <div class="menu__panel">
+        <nav aria-label="Mobile">
+          <a href="../writing/">Case files</a>
+          <a href="../projects/">Projects</a>
+          <a href="../about/">About</a>
+          <a href="mailto:anlenjeban7@gmail.com">Get in touch</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-intro wrap">
+  <h1 class="page-title">Field notes from the lab.</h1>
+  <p class="page-lead">Long-form case files: the path, the commands, the dead ends, and the fix. Secrets and flags are redacted.</p>
+  <p class="page-note">Three case files. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
+</section>
+
+<section class="section" aria-label="Case files">
+  <div class="wrap"><div class="work-list"><a class="work-item" href="cloudsek-ctf-2026/" data-reveal><div><h2 class="work-item__title">A username, a Host header, an admin</h2><p class="work-item__desc">Two CloudSEK CTF tasks: attribute a threat actor from one screenshot, then chain a debug leak and a poisoned password reset into admin access.</p><p class="work-item__meta">CloudSEK Hiring CTF · August 2026 · 2h 45m · 8th globally · 300 points</p></div><span class="work-item__arrow" aria-hidden="true">→</span></a><a class="work-item" href="ad-rts-telecom-inc/" data-reveal><div><h2 class="work-item__title">Eight stages to Domain Admin</h2><p class="work-item__desc">Anonymous LDAP, AS-REP roasting, pass-the-hash, GodPotato, DCSync, ESC1, and ESXi — the full AD-RTS telecom lab chain, written as a report.</p><p class="work-item__meta">Cyberwarfare Labs · July 2026 · 6h 40m · AD-RTS lab · Domain Admin</p></div><span class="work-item__arrow" aria-hidden="true">→</span></a><a class="work-item" href="hackthebox-oopsie/" data-reveal><div><h2 class="work-item__title">Four small bugs, one root shell</h2><p class="work-item__desc">An IDOR, an unrestricted upload, hardcoded database credentials, and a SUID PATH hijack — a clean Linux chain from guest to root.</p><p class="work-item__meta">HackTheBox · June 2026 · 1h 15m · Rooted · +250 XP</p></div><span class="work-item__arrow" aria-hidden="true">→</span></a></div></div>
+</section>
+
+<section class="section contact" aria-labelledby="writing-contact-title">
+  <div class="wrap">
+    <h2 class="contact__title" id="writing-contact-title">Want the full report?</h2>
+    <a class="contact__email" href="mailto:anlenjeban7@gmail.com">anlenjeban7@gmail.com</a>
+    <p class="contact__note">The published case files are redacted. The full lab reports include the raw command output, timestamps, and remediation notes.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-name" href="../">Anlen Jeban</a>
+      <p>Active Directory red team specialist. Chennai, India.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../writing/">Case files</a>
+      <a href="../projects/">Projects</a>
+      <a href="../about/">About</a>
+      <a href="../feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/an1en/">LinkedIn</a>
+      <a href="https://github.com/An1En">GitHub</a>
+      <a href="mailto:anlenjeban7@gmail.com">Email</a>
+    </nav>
+    <p class="footer-note">© 2026 Anlen Jeban. Built by hand. No trackers.</p>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

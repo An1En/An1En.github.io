@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Anlen Jeban</title>
+<meta name="description" content="Tmap, Orbia, and Shadow AI: reconnaissance and reporting tools built for Active Directory red team work.">
+
+<link rel="canonical" href="https://an1en.github.io/projects/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anlen Jeban">
+<meta property="og:title" content="Projects — Anlen Jeban">
+<meta property="og:description" content="Tmap, Orbia, and Shadow AI: reconnaissance and reporting tools built for Active Directory red team work.">
+<meta property="og:url" content="https://an1en.github.io/projects/">
+<meta property="og:image" content="https://an1en.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects — Anlen Jeban">
+<meta name="twitter:description" content="Tmap, Orbia, and Shadow AI: reconnaissance and reporting tools built for Active Directory red team work.">
+<meta name="twitter:image" content="https://an1en.github.io/og.png">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/favicon-192.png">
+<link rel="preload" href="../assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');setTimeout(function(){document.documentElement.classList.add('is-ready')},1400);</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../">ANLEN JEBAN</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../writing/">Case files</a>
+      <a href="../projects/" aria-current="page">Projects</a>
+      <a href="../about/">About</a>
+    </nav>
+    <a class="btn header-cta" href="mailto:anlenjeban7@gmail.com">Get in touch</a>
+    <details class="menu">
+      <summary class="menu__summary">Menu</summary>
+      <div class="menu__panel">
+        <nav aria-label="Mobile">
+          <a href="../writing/">Case files</a>
+          <a href="../projects/">Projects</a>
+          <a href="../about/">About</a>
+          <a href="mailto:anlenjeban7@gmail.com">Get in touch</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-intro wrap">
+  <h1 class="page-title">Tools I built for the work.</h1>
+  <p class="page-lead">Reconnaissance and reporting are where engagements lose time. These are the tools I use to get it back.</p>
+</section>
+
+<section class="section" aria-label="Projects">
+  <div class="wrap">
+<article class="project-detail" data-reveal>
+  <div class="project-detail__body">
+    <h2 class="project-detail__title">Tmap</h2>
+    <p class="project-detail__desc">Network reconnaissance, without the flag soup.</p>
+    <p style="margin-top: 20px;">A terminal-first reconnaissance framework built on Nmap. Guided scan profiles, smart port parsing, service detection, and a clean output trail you can actually review.</p>
+    <div class="project-detail__notes">
+      <div><h3>What it does</h3><ul><li>Interactive terminal UI over Nmap, with quick, stealth, and aggressive profiles.</li><li>Parses open ports and service versions into a compact summary.</li><li>Zero-dependency installer; runs on a fresh Linux host.</li></ul></div>
+      <div><h3>Why I built it</h3><p>Nmap is excellent and unpleasant to read under time pressure. I built Tmap to make the first ten minutes of an engagement repeatable: pick a profile, scan, and get a summary that tells me where to look next.</p></div>
+    </div>
+    <p class="project-detail__stack">Python · Nmap · Rich · Linux</p>
+    <p class="project-detail__links"><a class="link-underline" href="https://github.com/An1En/Tmap" rel="noopener">View source</a></p>
+  </div>
+  <figure class="project__media"><video controls muted loop playsinline preload="none" poster="../assets/img/tmap-poster.webp" width="1280" height="836" aria-label="Tmap scanning a lab host in the terminal."><source src="../assets/media/tmap-demo.webm" type="video/webm"><source src="../assets/media/tmap-demo.mp4" type="video/mp4"></video><figcaption>Tmap running a scan against a lab host. 17-second loop, no audio.</figcaption></figure>
+</article>
+<article class="project-detail" data-reveal>
+  <div class="project-detail__body">
+    <h2 class="project-detail__title">Orbia</h2>
+    <p class="project-detail__desc">A RAG assistant that answers from the document, not the vibe.</p>
+    <p style="margin-top: 20px;">A retrieval-augmented knowledge assistant built over 50+ company documents. It chunks the corpus into 146 searchable fragments, retrieves context, and generates answers through OpenRouter.</p>
+    <div class="project-detail__notes">
+      <div><h3>What it does</h3><ul><li>Ingests and chunks 50+ documents into 146 searchable fragments.</li><li>Keyword retrieval with a FastAPI service and ChromaDB store.</li><li>Grounded answers via OpenRouter, with the source context kept in the loop.</li></ul></div>
+      <div><h3>Why I built it</h3><p>I wanted to test retrieval quality on a real corpus, not a toy FAQ. Orbia made the failure modes obvious: bad chunks, weak ranking, and answers that drift when the context is thin.</p></div>
+    </div>
+    <p class="project-detail__stack">Python · FastAPI · ChromaDB · LangChain · OpenRouter</p>
+    <p class="project-detail__links"><a class="link-underline" href="https://github.com/An1En/orbia-rag-chatbot" rel="noopener">View source</a></p>
+  </div>
+  <figure class="project__media">
+            <div class="demo" data-demo>
+              <img src="../assets/img/orbia-poster.webp" alt="Orbia RAG assistant demo." width="1280" height="552" loading="lazy" decoding="async" class="demo__poster">
+              <button class="demo__play" type="button">Play demo</button>
+              <video class="demo__video" hidden muted loop playsinline preload="none" poster="../assets/img/orbia-poster.webp" aria-label="Orbia RAG assistant demo.">
+                <source src="../assets/media/orbia-demo.webm" type="video/webm">
+                <source src="../assets/media/orbia-demo.mp4" type="video/mp4">
+              </video>
+            </div><figcaption>Orbia answering from a document corpus. 14-second demo, no audio.</figcaption></figure>
+</article>
+<article class="project-detail" data-reveal>
+  <div class="project-detail__body">
+    <h2 class="project-detail__title">Shadow AI</h2>
+    <p class="project-detail__desc">A pentest copilot that writes the report while the work is fresh.</p>
+    <p style="margin-top: 20px;">An LLM-assisted assistant that keeps session context, tracks targets and findings, and drafts structured penetration-test reports from the engagement as it happens.</p>
+    <div class="project-detail__notes">
+      <div><h3>What it does</h3><ul><li>Session-aware chat for recon notes, findings, and next steps.</li><li>Turns session data into a structured report skeleton.</li><li>Built for my own workflow; the source is private.</li></ul></div>
+      <div><h3>Why I built it</h3><p>The report is where good engagements lose their edge. Shadow AI keeps the evidence and the narrative in one place so the writeup starts before the shell closes.</p></div>
+    </div>
+    <p class="project-detail__stack">Next.js · TypeScript · OpenRouter · Tailwind CSS</p>
+    <p class="project-detail__links"><span class="project-detail__stack">Source private · built for my own workflow</span></p>
+  </div>
+  <figure class="project__media">
+            <div class="demo" data-demo>
+              <img src="../assets/img/shadow-ai-poster.webp" alt="Shadow AI pentest assistant demo." width="1280" height="836" loading="lazy" decoding="async" class="demo__poster">
+              <button class="demo__play" type="button">Play demo</button>
+              <video class="demo__video" hidden muted loop playsinline preload="none" poster="../assets/img/shadow-ai-poster.webp" aria-label="Shadow AI pentest assistant demo.">
+                <source src="../assets/media/shadow-ai-demo.webm" type="video/webm">
+                <source src="../assets/media/shadow-ai-demo.mp4" type="video/mp4">
+              </video>
+            </div><figcaption>Shadow AI drafting from a live session. 12-second demo, no audio.</figcaption></figure>
+</article></div>
+</section>
+
+<section class="section contact" aria-labelledby="projects-contact-title">
+  <div class="wrap">
+    <h2 class="contact__title" id="projects-contact-title">Need the source or a walkthrough?</h2>
+    <a class="contact__email" href="mailto:anlenjeban7@gmail.com">anlenjeban7@gmail.com</a>
+    <p class="contact__note">Tmap and Orbia are public. Shadow AI is part of my own workflow; I’m happy to demo it or talk through the design.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-name" href="../">Anlen Jeban</a>
+      <p>Active Directory red team specialist. Chennai, India.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../writing/">Case files</a>
+      <a href="../projects/">Projects</a>
+      <a href="../about/">About</a>
+      <a href="../feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/an1en/">LinkedIn</a>
+      <a href="https://github.com/An1En">GitHub</a>
+      <a href="mailto:anlenjeban7@gmail.com">Email</a>
+    </nav>
+    <p class="footer-note">© 2026 Anlen Jeban. Built by hand. No trackers.</p>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

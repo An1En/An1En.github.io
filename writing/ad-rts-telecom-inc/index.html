@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight stages to Domain Admin — Anlen Jeban</title>
+<meta name="description" content="Anonymous LDAP, AS-REP roasting, pass-the-hash, GodPotato, DCSync, ESC1, and ESXi — the full AD-RTS telecom lab chain, written as a report.">
+
+<link rel="canonical" href="https://an1en.github.io/writing/ad-rts-telecom-inc/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Anlen Jeban">
+<meta property="og:title" content="Eight stages to Domain Admin — Anlen Jeban">
+<meta property="og:description" content="Anonymous LDAP, AS-REP roasting, pass-the-hash, GodPotato, DCSync, ESC1, and ESXi — the full AD-RTS telecom lab chain, written as a report.">
+<meta property="og:url" content="https://an1en.github.io/writing/ad-rts-telecom-inc/">
+<meta property="og:image" content="https://an1en.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eight stages to Domain Admin — Anlen Jeban">
+<meta name="twitter:description" content="Anonymous LDAP, AS-REP roasting, pass-the-hash, GodPotato, DCSync, ESC1, and ESXi — the full AD-RTS telecom lab chain, written as a report.">
+<meta name="twitter:image" content="https://an1en.github.io/og.png">
+<meta property="article:published_time" content="2026-07-31">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/favicon-192.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');setTimeout(function(){document.documentElement.classList.add('is-ready')},1400);</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../../">ANLEN JEBAN</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../writing/" aria-current="page">Case files</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <a class="btn header-cta" href="mailto:anlenjeban7@gmail.com">Get in touch</a>
+    <details class="menu">
+      <summary class="menu__summary">Menu</summary>
+      <div class="menu__panel">
+        <nav aria-label="Mobile">
+          <a href="../../writing/">Case files</a>
+          <a href="../../projects/">Projects</a>
+          <a href="../../about/">About</a>
+          <a href="mailto:anlenjeban7@gmail.com">Get in touch</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<header class="case-header wrap">
+  <div>
+    <p class="case-breadcrumb"><a href="../">Case files</a> / AD-RTS: Telecom Inc</p>
+    <h1 class="case-header__title">Eight stages to Domain Admin</h1>
+    <p class="case-header__summary">A telecom domain with the usual enterprise surface: LDAP, Exchange, ADCS, file shares, and VMware ESXi underneath. No single step was exotic. The chain is the finding.</p>
+    <dl class="case-meta">
+      <div><dt>Date</dt><dd>July 2026</dd></div>
+      <div><dt>Time</dt><dd>6h 40m</dd></div>
+      <div><dt>Platform</dt><dd>Cyberwarfare Labs</dd></div>
+      <div><dt>Result</dt><dd>AD-RTS lab · Domain Admin</dd></div>
+    </dl>
+  </div>
+  <figure class="case-header__media">
+    <img src="../../assets/img/writeups/ad-rts-cert.webp" alt="AD-RTS certification certificate awarded to Anlen Jeban." width="1054" height="742" loading="eager" decoding="async">
+    <figcaption>AD-RTS — Certified AD Red Team Specialist, Cyberwarfare Labs, August 2026.</figcaption>
+  </figure>
+</header>
+
+<section class="attack wrap" data-attack aria-labelledby="attack-title">
+  <h2 id="attack-title">The path.</h2>
+  <p class="attack__lead">8 stages. Select one to see what it gave me and the command that produced it.</p>
+  <div class="attack__stages" role="tablist" aria-label="Attack stages">
+    <button class="attack__stage" type="button" role="tab" id="stage-1" aria-controls="panel-1" aria-selected="true" tabindex="0" data-stage>LDAP enumeration</button><button class="attack__stage" type="button" role="tab" id="stage-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-stage>AS-REP roasting</button><button class="attack__stage" type="button" role="tab" id="stage-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-stage>Kerberoasting</button><button class="attack__stage" type="button" role="tab" id="stage-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-stage>Lateral movement</button><button class="attack__stage" type="button" role="tab" id="stage-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-stage>GodPotato</button><button class="attack__stage" type="button" role="tab" id="stage-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" data-stage>DCSync</button><button class="attack__stage" type="button" role="tab" id="stage-7" aria-controls="panel-7" aria-selected="false" tabindex="-1" data-stage>ESC1</button><button class="attack__stage" type="button" role="tab" id="stage-8" aria-controls="panel-8" aria-selected="false" tabindex="-1" data-stage>ESXi</button>
+  </div>
+  <div class="attack__panel" role="tabpanel" id="panel-1" aria-labelledby="stage-1" data-stage-panel><div><h3>The domain answered an anonymous caller</h3><p>A subtree search against the domain controller returned the naming context, users, groups, and service principal names. That one query produced the target list: SPN accounts, accounts without Kerberos preauthentication, and the privileged groups worth reaching.</p><p class="attack__gain">Gain: domain map, user list, roastable accounts</p></div><pre><code>ldapsearch -x -H dc.telecom.local \
+  -b &quot;DC=telecom,DC=local&quot; -s sub &quot;(objectClass=*)&quot; dn</code></pre></div><div class="attack__panel" role="tabpanel" id="panel-2" aria-labelledby="stage-2" data-stage-panel hidden><div><h3>No preauthentication, no protection</h3><p>Accounts flagged “Do not require Kerberos preauthentication” will return an AS-REP encrypted with the user's password-derived key. Request it, take it offline, and crack it. This produced the first valid domain identity.</p><p class="attack__gain">Gain: first domain user</p></div><pre><code>impacket-GetNPUsers.py telecom.local/ \
+  -dc-ip dc.telecom.local -usersfile users.txt \
+  -format hashcat -outputfile asrep.hash
+
+hashcat -m 18200 asrep.hash /usr/share/wordlists/rockyou.txt</code></pre></div><div class="attack__panel" role="tabpanel" id="panel-3" aria-labelledby="stage-3" data-stage-panel hidden><div><h3>A service account with a crackable password</h3><p>Service accounts with SPNs will hand out a service ticket to any authenticated user. The ticket is encrypted with the service account's hash. The password cracked faster than it should have, which turned one identity into two.</p><p class="attack__gain">Gain: service account credentials</p></div><pre><code>impacket-GetUserSPNs.py telecom.local/user:password \
+  -dc-ip dc.telecom.local -request -outputfile kerberoast.hash</code></pre></div><div class="attack__panel" role="tabpanel" id="panel-4" aria-labelledby="stage-4" data-stage-panel hidden><div><h3>The same local admin hash, again</h3><p>Exchange impersonation turned the user foothold into mailbox access. Pass-the-hash turned the service account into a remote session on the next host without recovering the plaintext. The important detail was reuse: one local administrator hash opened more than one server.</p><p class="attack__gain">Gain: multiple hosts, mailbox access</p></div><pre><code>impacket-psexec telecom.local/user@target \
+  -hashes :&lt;NTLM_HASH&gt;</code></pre></div><div class="attack__panel" role="tabpanel" id="panel-5" aria-labelledby="stage-5" data-stage-panel hidden><div><h3>An unpatched member server</h3><p>The Windows build was missing the patch that GodPotato abuses. The tool turned a service account with SeImpersonatePrivilege into SYSTEM on the member server. Useful, but not the objective.</p><p class="attack__gain">Gain: SYSTEM on a member server</p></div><pre><code>GodPotato.exe -cmd &quot;cmd /c whoami&quot;</code></pre></div><div class="attack__panel" role="tabpanel" id="panel-6" aria-labelledby="stage-6" data-stage-panel hidden><div><h3>Replication rights that should not exist</h3><p>The account I had collected held DS-Replication-Get-Changes-All. Secretsdump used it to replicate credentials from the domain controller, including krbtgt. At that point, persistence is a choice, not a constraint.</p><p class="attack__gain">Gain: Domain Admin, krbtgt</p></div><pre><code>impacket-secretsdump telecom.local/admin:password@dc.telecom.local</code></pre></div><div class="attack__panel" role="tabpanel" id="panel-7" aria-labelledby="stage-7" data-stage-panel hidden><div><h3>A certificate that survives a password reset</h3><p>The CA had a template that allowed the enrollee to supply the subject and permitted Domain Admin enrollment. Certipy found it, requested a certificate as Administrator, and exchanged it for a TGT through PKINIT. This is the cleanest persistence in the chain.</p><p class="attack__gain">Gain: durable Domain Admin access</p></div><pre><code>certipy find -u user@telecom.local -p password \
+  -dc-ip dc.telecom.local -ca telecom-CA
+
+certipy req -u user@telecom.local -p password \
+  -ca telecom-CA -template Administrator \
+  -upn admin@telecom.local
+
+certipy auth -pfx admin.pfx -dc-ip dc.telecom.local</code></pre></div><div class="attack__panel" role="tabpanel" id="panel-8" aria-labelledby="stage-8" data-stage-panel hidden><div><h3>The credentials reached the hypervisor</h3><p>The harvested credentials worked on ESXi management. From there, the virtual machines and datastores were readable. The lab stopped at proving access and extracting a sample; a real engagement would define data-handling rules before this step.</p><p class="attack__gain">Gain: hypervisor access, data</p></div><pre><code>ssh root@esxi.telecom.local</code></pre></div>
+</section>
+
+<div class="case-layout wrap">
+  <aside class="case-aside"><nav class="toc" aria-label="On this page"><h2>Contents</h2><ul><li><a href="#the-environment">The environment</a></li><li><a href="#reconnaissance">Reconnaissance</a></li><li><a href="#initial-access">Initial access</a></li><li><a href="#lateral-movement">Lateral movement</a></li><li><a href="#privilege-escalation">Privilege escalation</a></li><li><a href="#certificate-abuse">Certificate abuse (ESC1)</a></li><li><a href="#exfiltration">Exfiltration</a></li><li><a href="#what-the-chain-shows">What the chain shows</a></li></ul></nav></aside>
+  <article>
+    <details class="toc-mobile"><summary>Contents</summary><nav class="toc" aria-label="On this page"><h2>Contents</h2><ul><li><a href="#the-environment">The environment</a></li><li><a href="#reconnaissance">Reconnaissance</a></li><li><a href="#initial-access">Initial access</a></li><li><a href="#lateral-movement">Lateral movement</a></li><li><a href="#privilege-escalation">Privilege escalation</a></li><li><a href="#certificate-abuse">Certificate abuse (ESC1)</a></li><li><a href="#exfiltration">Exfiltration</a></li><li><a href="#what-the-chain-shows">What the chain shows</a></li></ul></nav></details>
+    <div class="prose">
+      
+<p>Telecom Inc is the AD-RTS certification lab: a Windows domain with the usual enterprise surface — LDAP, Exchange, ADCS, file shares, and VMware ESXi at the bottom. The objective was a full chain from an unauthenticated position to Domain Admin and data on the hypervisors. I finished it in 6h 40m. This is the path, with credentials redacted.</p>
+
+<h2 id="the-environment">The environment</h2>
+<p>The lab exposes a single domain, <code>telecom.local</code>, with a domain controller, an Exchange host, member servers, and ESXi management. The first job was to map what the domain was willing to tell an anonymous caller.</p>
+
+<h2 id="reconnaissance">Reconnaissance</h2>
+<p>Anonymous LDAP answered. A subtree search returned the domain naming context, user objects, groups, and service principal names. That one query produced the target list: accounts with SPNs, accounts with preauthentication disabled, and the privileged groups worth reaching.</p>
+<pre><code>ldapsearch -x -H dc.telecom.local -b &quot;DC=telecom,DC=local&quot; -s sub &quot;(objectClass=*)&quot; dn</code></pre>
+<p>Two user sets stood out. Service accounts with SPNs are Kerberoastable. Accounts flagged “Do not require Kerberos preauthentication” are AS-REP roastable. Both give an offline crack against a password that was probably set once and never rotated.</p>
+
+<h2 id="initial-access">Initial access</h2>
+<p>AS-REP roasting came first. I requested the AS-REP for the no-preauth accounts and cracked it with hashcat against rockyou. The hash mode is 18200. That gave a valid domain user.</p>
+<pre><code>impacket-GetNPUsers.py telecom.local/ -dc-ip dc.telecom.local -usersfile users.txt -format hashcat -outputfile asrep.hash\n\nhashcat -m 18200 asrep.hash /usr/share/wordlists/rockyou.txt</code></pre>
+<p>Kerberoasting followed. Any authenticated user can request a service ticket for an SPN account, and the ticket is encrypted with that account’s hash. The service account cracked faster than it should have. At this point I had two identities and a growing picture of where they were reused.</p>
+<pre><code>impacket-GetUserSPNs.py telecom.local/user:password -dc-ip dc.telecom.local -request -outputfile kerberoast.hash</code></pre>
+
+<h2 id="lateral-movement">Lateral movement</h2>
+<p>Exchange impersonation turned the user foothold into mailbox access. Pass-the-hash turned the service account into a remote session on the next host, without ever recovering the plaintext. The important detail is not the tool; it is the reuse. The same local administrator hash opened more than one server.</p>
+<pre><code>impacket-psexec telecom.local/user@target -hashes :&lt;NTLM_HASH&gt;</code></pre>
+<p>That is enough to move from a single compromised host to a set of systems, and it is the point where a real engagement starts collecting evidence of scope rather than just access.</p>
+
+<h2 id="privilege-escalation">Privilege escalation</h2>
+<p>On the Windows host, the build was missing the patch that GodPotato abuses. The service account had <code>SeImpersonatePrivilege</code>, which is common for service accounts and dangerous on an unpatched host. GodPotato turned it into SYSTEM.</p>
+<pre><code>GodPotato.exe -cmd &quot;cmd /c whoami&quot;</code></pre>
+<p>SYSTEM on a member server is useful; DCSync from the domain controller is the engagement. The account I had collected held <code>DS-Replication-Get-Changes-All</code>, which it should never have held. Secretsdump used it to replicate credentials from the DC.</p>
+<pre><code>impacket-secretsdump telecom.local/admin:password@dc.telecom.local</code></pre>
+<p>The dump returned the krbtgt hash and every domain account. That is the point of no return: with krbtgt, persistence is a choice, not a constraint.</p>
+
+<h2 id="certificate-abuse">Certificate abuse (ESC1)</h2>
+<p>The certificate authority was the cleanest path to durable Domain Admin. <code>certipy find</code> flagged a template that allowed the enrollee to supply the subject and permitted Domain Admin enrollment. I requested a certificate as Administrator, then exchanged it for a TGT through PKINIT.</p>
+<pre><code>certipy find -u user@telecom.local -p password -dc-ip dc.telecom.local -ca telecom-CA\n\ncertipy req -u user@telecom.local -p password -ca telecom-CA -template Administrator -upn admin@telecom.local\n\ncertipy auth -pfx admin.pfx -dc-ip dc.telecom.local</code></pre>
+<p>Unlike a password, the certificate survives a reset. That is why ESC1 is a persistence finding, not just another privilege escalation. The fix is template hygiene: remove enrollee-supplied subject names, require manager approval, and restrict who can enroll.</p>
+
+<h2 id="exfiltration">Exfiltration</h2>
+<p>The harvested credentials worked on the ESXi management interface. From there, the virtual machines and datastores were readable. The lab stopped at proving access and extracting a sample; a real engagement would define the data-handling rules before this step.</p>
+<pre><code>ssh root@esxi.telecom.local</code></pre>
+
+<h2 id="what-the-chain-shows">What the chain shows</h2>
+<p>No single step was exotic. Anonymous LDAP, weak service passwords, an unpatched member server, over-granted replication rights, and one bad certificate template. The chain is the finding: each control assumed the previous one would hold.</p>
+<p>The order matters for remediation. Fixing the certificate template without fixing the replication rights leaves a shorter path. Fixing both without fixing password reuse leaves the next engagement a way back in. The report has to show the chain, not just the list.</p>
+
+    </div>
+
+    <section class="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">Findings and fixes.</h2>
+      <p class="findings__lead">What I would put in the client report: what broke, and what closes it.</p>
+      <div class="findings__grid">
+        <div><h3>What broke</h3><ul><li>Anonymous LDAP bind exposed the domain structure to an unauthenticated caller.</li><li>Accounts without Kerberos preauthentication enabled AS-REP roasting.</li><li>Service accounts with SPNs used weak, long-lived passwords.</li><li>Local administrator password reuse enabled pass-the-hash across hosts.</li><li>An unpatched member server allowed GodPotato to reach SYSTEM.</li><li>DCSync rights were granted far beyond the tier that needs them.</li><li>An ESC1 certificate template allowed enrollee-supplied identity and Domain Admin enrollment.</li><li>ESXi management accepted the same domain credentials, with no second factor.</li></ul></div>
+        <div><h3>What closes it</h3><ul><li>Disable anonymous LDAP and require signing and channel binding.</li><li>Enforce Kerberos preauthentication for every account.</li><li>Move service accounts to gMSA, 25+ character passwords, AES-only encryption, and scheduled rotation.</li><li>Use LAPS or Windows LAPS; remove local admin reuse; enable Credential Guard.</li><li>Patch member servers and audit SeImpersonatePrivilege assignments.</li><li>Audit DS-Replication-Get-Changes-All and tier Domain Admin accounts.</li><li>Run certipy find against every CA; remove ENROLLEE_SUPPLIES_SUBJECT, require manager approval, and restrict enrollment.</li><li>Isolate ESXi management, require MFA, and never use Domain Admin credentials on hypervisors.</li></ul></div>
+      </div>
+      <div class="lesson">
+        <h3>What I’d do differently</h3>
+        <p>ESC1 is the stage I would test first next time. It gave Domain Admin access that survives a password reset, and I treated it as a final step rather than a persistence primitive. I would also script the enumeration phase — manual LDAP queries do not scale across a forest.</p>
+      </div>
+      <p class="table-note">Flags and credentials are redacted. The full lab report is available on request. Originally published on <a href="https://medium.com/@anlenjeban7/ad-rts-telecom-inc-a-full-attack-chain-walkthrough-81d3a15fadfb" rel="noopener">Medium</a>.</p>
+    </section>
+
+    <a class="next-case" href="../cloudsek-ctf-2026/">
+      <div>
+        <p class="next-case__label">Next case file</p>
+        <p class="next-case__title">A username, a Host header, an admin</p>
+      </div>
+      <span class="next-case__arrow" aria-hidden="true">→</span>
+    </a>
+  </article>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-name" href="../../">Anlen Jeban</a>
+      <p>Active Directory red team specialist. Chennai, India.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../../writing/">Case files</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../about/">About</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://www.linkedin.com/in/an1en/">LinkedIn</a>
+      <a href="https://github.com/An1En">GitHub</a>
+      <a href="mailto:anlenjeban7@gmail.com">Email</a>
+    </nav>
+    <p class="footer-note">© 2026 Anlen Jeban. Built by hand. No trackers.</p>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
