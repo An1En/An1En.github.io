@@ -185,7 +185,6 @@
 
     htbWidgets.forEach((widget) => {
       const feedUrl = widget.getAttribute("data-htb-feed") || "assets/data/htb-profile.json";
-      const apiUrl = widget.getAttribute("data-htb-api") || "";
       const syncBtn = widget.querySelector("[data-htb-sync]");
       const statusEl = widget.querySelector("[data-htb-status]");
       const barsEl = widget.querySelector("[data-htb-bars]");
@@ -323,16 +322,8 @@
         }
       };
 
-      const isLocalHost =
-        window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
-
       const fetchFeed = async ({ manual = false } = {}) => {
-        const bust = `t=${Date.now()}`;
-        const candidates = [];
-        if (apiUrl && isLocalHost) {
-          candidates.push(manual ? `${apiUrl}?refresh=1&${bust}` : `${apiUrl}?${bust}`);
-        }
-        candidates.push(`${feedUrl}?${bust}`);
+        const url = `${feedUrl}?t=${Date.now()}`;
 
         if (syncBtn && manual) {
           syncBtn.classList.add("is-busy");
@@ -340,10 +331,9 @@
         }
 
         let loaded = false;
-        for (const url of candidates) {
-          try {
-            const res = await fetch(url, { cache: "no-store" });
-            if (!res.ok) continue;
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) {
             const data = await res.json();
             const changed =
               !currentData ||
@@ -353,10 +343,9 @@
               currentData.updatedAt !== data.updatedAt;
             applyData(data, { pulse: manual || (Boolean(currentData) && changed) });
             loaded = true;
-            break;
-          } catch {
-            // Try fallback static feed
           }
+        } catch {
+          // Keep the last good snapshot and try again on the next refresh.
         }
 
         if (!loaded && !currentData && barsEl && !barsEl.children.length) {
