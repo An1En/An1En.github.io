@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — Anlen Jeban</title>
-<meta name="description" content="Tmap, Orbia, and Shadow AI: reconnaissance and reporting tools built for Active Directory red team work.">
+<meta name="description" content="Tmap, oauth-probe, and Shadow AI: reconnaissance, OAuth2/OIDC auditing, and reporting tools built for offensive security work.">
 
 <link rel="canonical" href="https://an1en.github.io/projects/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anlen Jeban">
 <meta property="og:title" content="Projects — Anlen Jeban">
-<meta property="og:description" content="Tmap, Orbia, and Shadow AI: reconnaissance and reporting tools built for Active Directory red team work.">
+<meta property="og:description" content="Tmap, oauth-probe, and Shadow AI: reconnaissance, OAuth2/OIDC auditing, and reporting tools built for offensive security work.">
 <meta property="og:url" content="https://an1en.github.io/projects/">
 <meta property="og:image" content="https://an1en.github.io/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Projects — Anlen Jeban">
-<meta name="twitter:description" content="Tmap, Orbia, and Shadow AI: reconnaissance and reporting tools built for Active Directory red team work.">
+<meta name="twitter:description" content="Tmap, oauth-probe, and Shadow AI: reconnaissance, OAuth2/OIDC auditing, and reporting tools built for offensive security work.">
 <meta name="twitter:image" content="https://an1en.github.io/og.png?v=2">
 <meta name="twitter:site" content="@4n1En">
 <meta name="twitter:creator" content="@4n1En">
@@ -80,25 +80,20 @@
 </article>
 <article class="project-detail" data-reveal>
   <div class="project-detail__body">
-    <h2 class="project-detail__title">Orbia</h2>
-    <p class="project-detail__desc">A RAG assistant that answers from the document, not the vibe.</p>
-    <p style="margin-top: 20px;">A retrieval-augmented knowledge assistant built over 50+ company documents. It chunks the corpus into 146 searchable fragments, retrieves context, and generates answers through OpenRouter.</p>
+    <h2 class="project-detail__title">oauth-probe</h2>
+    <p class="project-detail__desc">OAuth 2.0, OIDC, and JWT policy auditing without the manual Repeater grind.</p>
+    <p style="margin-top: 20px;">A non-destructive OAuth 2.0 / OIDC security auditor aligned with RFC 9700 and RFC 8725. It fingerprints discovery metadata, tests redirect_uri parser differentials, checks PKCE and state enforcement, and inspects JWT hygiene.</p>
     <div class="project-detail__notes">
-      <div><h3>What it does</h3><ul><li>Ingests and chunks 50+ documents into 146 searchable fragments.</li><li>Keyword retrieval with a FastAPI service and ChromaDB store.</li><li>Grounded answers via OpenRouter, with the source context kept in the loop.</li></ul></div>
-      <div><h3>Why I built it</h3><p>I wanted to test retrieval quality on a real corpus, not a toy FAQ. Orbia made the failure modes obvious: bad chunks, weak ranking, and answers that drift when the context is thin.</p></div>
+      <div><h3>What it does</h3><ul><li>Audits .well-known/openid-configuration and JWKS key hygiene against RFC 9700.</li><li>Tests redirect_uri validation boundaries (@, %40, backslash, dot-segments, loopback, HPP) using .invalid canaries.</li><li>Detects missing state, omitted or downgraded PKCE (plain), implicit token acceptance, and exports Markdown/JSON reports.</li></ul></div>
+      <div><h3>Why I built it</h3><p>Subtle OAuth2 and SSO flaws are high-impact in web engagements, yet generic scanners miss stateful parser differentials. I built oauth-probe—with a built-in vulnerable OIDC lab—to make those checks repeatable from the CLI.</p></div>
     </div>
-    <p class="project-detail__stack">Python · FastAPI · ChromaDB · LangChain · OpenRouter</p>
-    <p class="project-detail__links"><a class="link-underline" href="https://github.com/An1En/orbia-rag-chatbot" rel="noopener">View source</a></p>
+    <p class="project-detail__stack">Python · httpx · PyJWT · Rich</p>
+    <p class="project-detail__links"><a class="link-underline" href="https://github.com/An1En/oauth-probe" rel="noopener">View source</a></p>
   </div>
   <figure class="project__media">
-            <div class="demo" data-demo>
-              <img src="../assets/img/orbia-poster.webp" alt="Orbia RAG assistant demo." width="1280" height="552" loading="lazy" decoding="async" class="demo__poster">
-              <button class="demo__play" type="button">Play demo</button>
-              <video class="demo__video" hidden muted loop playsinline preload="none" poster="../assets/img/orbia-poster.webp" aria-label="Orbia RAG assistant demo.">
-                <source src="../assets/media/orbia-demo.webm" type="video/webm">
-                <source src="../assets/media/orbia-demo.mp4" type="video/mp4">
-              </video>
-            </div><figcaption>Orbia answering from a document corpus. 14-second demo, no audio.</figcaption></figure>
+    <img src="../assets/img/oauth-probe-poster.webp" alt="oauth-probe auditing OIDC metadata, redirect_uri validation, and PKCE downgrades in the terminal." width="1280" height="720" loading="lazy" decoding="async">
+    <figcaption>oauth-probe auditing the built-in vulnerable OIDC lab against RFC 9700.</figcaption>
+  </figure>
 </article>
 <article class="project-detail" data-reveal>
   <div class="project-detail__body">
@@ -128,7 +123,7 @@
   <div class="wrap">
     <h2 class="contact__title" id="projects-contact-title">Need the source or a walkthrough?</h2>
     <a class="contact__email" href="mailto:anlenjeban7@gmail.com">anlenjeban7@gmail.com</a>
-    <p class="contact__note">Tmap and Orbia are public. Shadow AI is part of my own workflow; I’m happy to demo it or talk through the design.</p>
+    <p class="contact__note">Tmap and oauth-probe are public. Shadow AI is part of my own workflow; I’m happy to demo it or talk through the design.</p>
   </div>
 </section>
 
