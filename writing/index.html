@@ -61,20 +61,52 @@
   <p class="page-eyebrow">Labs, CTFs &amp; Active Directory</p>
   <h1 class="page-title">Writeups.</h1>
   <p class="page-lead">Full attack chains from initial foothold to Domain Admin or root — paths, commands, evidence, and remediation.</p>
-  <p class="page-note">Three writeups. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
+  <p class="page-note">Four writeups. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
 </section>
 
 <section class="section" aria-label="Writeups" style="padding-top: clamp(24px, 4vw, 48px);">
   <div class="wrap">
     <div class="writeup-filters" data-writeup-filters role="group" aria-label="Filter writeups by category">
-      <button type="button" class="writeup-filter" data-filter="all" aria-pressed="true">All (3)</button>
+      <button type="button" class="writeup-filter" data-filter="all" aria-pressed="true">All (4)</button>
       <button type="button" class="writeup-filter" data-filter="ad" aria-pressed="false">Active Directory</button>
+      <button type="button" class="writeup-filter" data-filter="windows" aria-pressed="false">Windows</button>
       <button type="button" class="writeup-filter" data-filter="ctf" aria-pressed="false">Web &amp; OSINT</button>
       <button type="button" class="writeup-filter" data-filter="linux" aria-pressed="false">Linux</button>
     </div>
 
     <div class="writeup-grid">
-      <article class="writeup-card" data-writeup-card data-category="ad" data-reveal>
+      <article class="writeup-card" data-writeup-card data-category="windows" data-reveal>
+        <a class="writeup-card__hit" href="hackthebox-jeeves/" aria-labelledby="wu-jeeves"></a>
+        <div class="writeup-card__cover">
+          <img src="../assets/img/writeups/jeeves-11.webp" alt="Hack The Box Jeeves solved machine cover" width="778" height="527" loading="eager" decoding="async">
+          <div class="writeup-card__overlay">
+            <span class="writeup-card__result">Rooted · +650 XP</span>
+            <span class="writeup-card__arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+        <header class="writeup-card__head">
+          <span class="writeup-card__issuer">Hack The Box</span>
+          <span class="writeup-card__badges">
+            <span class="writeup-badge">Windows</span>
+            <span class="writeup-badge writeup-badge--accent">Medium</span>
+          </span>
+        </header>
+        <h2 class="writeup-card__title" id="wu-jeeves">Jeeves</h2>
+        <p class="writeup-card__desc">Port 50000 fuzzing, an unauthenticated Jenkins build step, a cracked KeePass vault, local pass-the-hash to SYSTEM, and a root flag in an NTFS ADS.</p>
+        <footer class="writeup-card__foot">
+          <ul class="writeup-card__tags" role="list">
+            <li>#windows</li>
+            <li>#jenkins</li>
+            <li>#pass-the-hash</li>
+          </ul>
+          <div class="writeup-card__meta">
+            <time datetime="2026-12-09">December 2026</time>
+            <span>4h 45m</span>
+          </div>
+        </footer>
+      </article>
+
+      <article class="writeup-card" data-writeup-card data-category="ad windows" data-reveal>
         <a class="writeup-card__hit" href="ad-rts-telecom-inc/" aria-labelledby="wu-ad-rts"></a>
         <div class="writeup-card__cover">
           <img src="../assets/img/writeups/ad-rts-cert.webp" alt="AD-RTS Telecom Inc Active Directory attack chain cover" width="1054" height="742" loading="eager" decoding="async">
