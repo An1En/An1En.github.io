@@ -13,4 +13,9 @@ Run it locally with:
 ```bash
 python3 scripts/fetch_htb.py --dry-run   # preview
 python3 scripts/fetch_htb.py             # write the feed
+python3 scripts/fetch_htb.py --force     # bump updatedAt without new numbers
 ```
+
+The Action only commits when the numbers change, so `updatedAt` is the last
+real data update, not the last time the job ran. Trigger the workflow manually
+with `force` enabled to refresh the snapshot timestamp.
