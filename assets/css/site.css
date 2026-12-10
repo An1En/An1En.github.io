@@ -88,6 +88,8 @@ video,
 canvas,
 svg { display: block; max-width: 100%; }
 
+[hidden] { display: none !important; }
+
 input,
 button,
 textarea,
