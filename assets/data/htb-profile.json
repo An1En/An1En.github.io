@@ -1,5 +1,5 @@
 {
-  "profileUrl": "https://profile.hackthebox.com/profile/019cfb0e-4078-7246-87bb-feace4b36378?utm_medium=copy_url",
+  "profileUrl": "https://profile.hackthebox.com/profile/019cfb0e-4078-7246-87bb-feace4b36378",
   "profileId": "019cfb0e-4078-7246-87bb-feace4b36378",
   "handle": "@4n1En",
   "name": "Anlen Jeban",
@@ -13,7 +13,6 @@
   "weeklyAvgXp": 2341.2,
   "activeWeeks": 21,
   "cptsStatus": "In progress",
-  "updatedAt": "2026-12-09T21:55:00+05:30",
   "badges": [
     "Rebel cracker",
     "Master of the sea",
@@ -136,5 +135,5 @@
       "xp": 2720
     }
   ],
-  "checkedAt": "2026-12-09T22:04:14+05:30"
+  "updatedAt": "2026-12-10T05:34:23+00:00"
 }

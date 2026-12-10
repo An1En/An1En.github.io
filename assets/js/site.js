@@ -172,10 +172,15 @@
       requestAnimationFrame(step);
     };
 
-    const formatClock = (iso) => {
-      const d = iso ? new Date(iso) : new Date();
-      if (Number.isNaN(d.getTime())) return "just now";
-      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const formatAge = (iso) => {
+      const d = iso ? new Date(iso) : null;
+      if (!d || Number.isNaN(d.getTime())) return "recently";
+      const minutes = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
+      if (minutes < 2) return "just now";
+      if (minutes < 60) return `${minutes} min ago`;
+      const hours = Math.round(minutes / 60);
+      if (hours < 36) return `${hours} h ago`;
+      return `${Math.round(hours / 24)} d ago`;
     };
 
     htbWidgets.forEach((widget) => {
@@ -202,7 +207,7 @@
         if (!barsEl || !Array.isArray(weeklyXp) || !weeklyXp.length) return;
         const maxXp = Math.max(...weeklyXp.map((w) => Number(w.xp) || 0), 1);
         const latest = weeklyXp[weeklyXp.length - 1];
-        const defaultReadout = `Peak: ${formatNum(maxXp, 0)} XP · Latest: ${formatNum(latest.xp, 0)} XP`;
+        const defaultReadout = `Peak: ${formatNum(maxXp, 0)} XP · Latest week: ${formatNum(latest.xp, 0)} XP`;
         if (readoutEl) readoutEl.textContent = defaultReadout;
 
         barsEl.innerHTML = "";
@@ -303,13 +308,11 @@
         if (isVisible) hasAnimatedIntro = true;
 
         if (statusEl) {
-          const modeLabel =
-            data.syncState === "verified-online"
-              ? "Live HTB verified"
-              : data.syncState === "live-feed"
-                ? "Live feed"
-                : "Synced";
-          statusEl.textContent = `${modeLabel} · ${formatClock(data.checkedAt || data.serverTime || data.updatedAt)} · auto-poll 30s`;
+          const stamp = data.updatedAt || data.checkedAt || data.serverTime;
+          statusEl.textContent = `Updated ${formatAge(stamp)} · checked hourly`;
+          if (stamp && !Number.isNaN(new Date(stamp).getTime())) {
+            statusEl.title = `Last HTB snapshot: ${new Date(stamp).toLocaleString()}`;
+          }
         }
 
         if (pulse) {
@@ -333,7 +336,7 @@
 
         if (syncBtn && manual) {
           syncBtn.classList.add("is-busy");
-          syncBtn.textContent = "Syncing...";
+          syncBtn.textContent = "Refreshing...";
         }
 
         let loaded = false;
@@ -375,9 +378,13 @@
           ]);
         }
 
+        if (!loaded && !currentData && statusEl) {
+          statusEl.textContent = "Telemetry temporarily unavailable";
+        }
+
         if (syncBtn && manual) {
           syncBtn.classList.remove("is-busy");
-          syncBtn.textContent = widget.classList.contains("htb-live--compact") ? "Sync" : "Sync feed";
+          syncBtn.textContent = "Refresh";
         }
       };
 
@@ -410,7 +417,9 @@
       }
 
       fetchFeed({ manual: false });
-      window.setInterval(() => fetchFeed({ manual: false }), 30000);
+      // The feed only changes when the hourly Action commits, so poll the
+      // static JSON gently instead of every 30 seconds.
+      window.setInterval(() => fetchFeed({ manual: false }), 5 * 60 * 1000);
     });
   }
 
