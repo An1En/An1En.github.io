@@ -61,13 +61,13 @@
   <p class="page-eyebrow">Labs, CTFs &amp; Active Directory</p>
   <h1 class="page-title">Writeups.</h1>
   <p class="page-lead">Full attack chains from initial foothold to Domain Admin or root — paths, commands, evidence, and remediation.</p>
-  <p class="page-note">Four writeups. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
+  <p class="page-note">Five writeups. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
 </section>
 
 <section class="section" aria-label="Writeups" style="padding-top: clamp(24px, 4vw, 48px);">
   <div class="wrap">
     <div class="writeup-filters" data-writeup-filters role="group" aria-label="Filter writeups by category">
-      <button type="button" class="writeup-filter" data-filter="all" aria-pressed="true">All (4)</button>
+      <button type="button" class="writeup-filter" data-filter="all" aria-pressed="true">All (5)</button>
       <button type="button" class="writeup-filter" data-filter="ad" aria-pressed="false">Active Directory</button>
       <button type="button" class="writeup-filter" data-filter="windows" aria-pressed="false">Windows</button>
       <button type="button" class="writeup-filter" data-filter="ctf" aria-pressed="false">Web &amp; OSINT</button>
@@ -75,6 +75,37 @@
     </div>
 
     <div class="writeup-grid">
+      <article class="writeup-card" data-writeup-card data-category="linux" data-reveal>
+        <a class="writeup-card__hit" href="hackthebox-postman/" aria-labelledby="wu-postman"></a>
+        <div class="writeup-card__cover">
+          <img src="../assets/img/writeups/postman-13.webp" alt="Hack The Box Postman solved machine cover" width="781" height="546" loading="eager" decoding="async">
+          <div class="writeup-card__overlay">
+            <span class="writeup-card__result">Rooted · +450 XP</span>
+            <span class="writeup-card__arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+        <header class="writeup-card__head">
+          <span class="writeup-card__issuer">Hack The Box</span>
+          <span class="writeup-card__badges">
+            <span class="writeup-badge">Linux</span>
+            <span class="writeup-badge writeup-badge--accent">Easy</span>
+          </span>
+        </header>
+        <h2 class="writeup-card__title" id="wu-postman">Postman</h2>
+        <p class="writeup-card__desc">Unauthenticated Redis RDB key injection, a cracked SSH key backup in /opt, and Webmin 1.910 CVE-2019-12840 to root.</p>
+        <footer class="writeup-card__foot">
+          <ul class="writeup-card__tags" role="list">
+            <li>#linux</li>
+            <li>#redis</li>
+            <li>#webmin</li>
+          </ul>
+          <div class="writeup-card__meta">
+            <time datetime="2026-12-10">December 2026</time>
+            <span>1h 15m</span>
+          </div>
+        </footer>
+      </article>
+
       <article class="writeup-card" data-writeup-card data-category="windows" data-reveal>
         <a class="writeup-card__hit" href="hackthebox-jeeves/" aria-labelledby="wu-jeeves"></a>
         <div class="writeup-card__cover">
