@@ -242,6 +242,11 @@ def build_feed(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Refresh the public HTB telemetry feed.")
     parser.add_argument("--dry-run", action="store_true", help="print the feed without writing it")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="bump updatedAt even when the numbers are unchanged",
+    )
     parser.add_argument("--base", default=DEFAULT_BASE, help="profile base URL")
     args = parser.parse_args()
 
@@ -267,8 +272,17 @@ def main() -> int:
         return 1
 
     if feed is None:
-        print("HTB telemetry unchanged; leaving the feed as is.")
-        return 0
+        if not args.force:
+            print("HTB telemetry unchanged; leaving the feed as is.")
+            return 0
+        if not previous:
+            print("error: --force needs an existing feed", file=sys.stderr)
+            return 1
+        feed = dict(previous)
+        feed["updatedAt"] = (
+            dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+        )
+        print("HTB telemetry unchanged; refreshing the snapshot timestamp.")
 
     payload = json.dumps(feed, indent=2, ensure_ascii=False) + "\n"
     if args.dry_run:
