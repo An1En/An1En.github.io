@@ -61,13 +61,13 @@
   <p class="page-eyebrow">Labs, CTFs &amp; Active Directory</p>
   <h1 class="page-title">Writeups.</h1>
   <p class="page-lead">Full attack chains from initial foothold to Domain Admin or root — paths, commands, evidence, and remediation.</p>
-  <p class="page-note">Five writeups. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
+  <p class="page-note">Six writeups. Also published on <a class="link-underline" href="https://medium.com/@anlenjeban7" rel="noopener">Medium</a>. Subscribe via <a class="link-underline" href="../feed.xml">RSS</a>.</p>
 </section>
 
 <section class="section" aria-label="Writeups" style="padding-top: clamp(24px, 4vw, 48px);">
   <div class="wrap">
     <div class="writeup-filters" data-writeup-filters role="group" aria-label="Filter writeups by category">
-      <button type="button" class="writeup-filter" data-filter="all" aria-pressed="true">All (5)</button>
+      <button type="button" class="writeup-filter" data-filter="all" aria-pressed="true">All (6)</button>
       <button type="button" class="writeup-filter" data-filter="ad" aria-pressed="false">Active Directory</button>
       <button type="button" class="writeup-filter" data-filter="windows" aria-pressed="false">Windows</button>
       <button type="button" class="writeup-filter" data-filter="ctf" aria-pressed="false">Web &amp; OSINT</button>
@@ -75,6 +75,37 @@
     </div>
 
     <div class="writeup-grid">
+      <article class="writeup-card" data-writeup-card data-category="windows" data-reveal>
+        <a class="writeup-card__hit" href="hackthebox-pov/" aria-labelledby="wu-pov"></a>
+        <div class="writeup-card__cover">
+          <img src="../assets/img/writeups/pov-17.webp" alt="Hack The Box Pov solved machine cover" width="758" height="536" loading="eager" decoding="async">
+          <div class="writeup-card__overlay">
+            <span class="writeup-card__result">Rooted · +650 XP</span>
+            <span class="writeup-card__arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+        <header class="writeup-card__head">
+          <span class="writeup-card__issuer">Hack The Box</span>
+          <span class="writeup-card__badges">
+            <span class="writeup-badge">Windows</span>
+            <span class="writeup-badge writeup-badge--accent">Medium</span>
+          </span>
+        </header>
+        <h2 class="writeup-card__title" id="wu-pov">Pov</h2>
+        <p class="writeup-card__desc">Pre-auth IIS/ASP.NET RCE (CVE-2026-142748), DPAPI connection.xml decryption over Chisel WinRM, and SeDebugPrivilege PPID spoofing to SYSTEM.</p>
+        <footer class="writeup-card__foot">
+          <ul class="writeup-card__tags" role="list">
+            <li>#windows</li>
+            <li>#iis</li>
+            <li>#dpapi</li>
+          </ul>
+          <div class="writeup-card__meta">
+            <time datetime="2026-12-11">December 2026</time>
+            <span>2h 45m</span>
+          </div>
+        </footer>
+      </article>
+
       <article class="writeup-card" data-writeup-card data-category="linux" data-reveal>
         <a class="writeup-card__hit" href="hackthebox-postman/" aria-labelledby="wu-postman"></a>
         <div class="writeup-card__cover">
