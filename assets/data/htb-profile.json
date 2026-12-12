@@ -6,11 +6,11 @@
   "country": "India",
   "rank": "Master",
   "grade": "Grade 1 / 3",
-  "level": 61,
-  "levelXp": 1689,
-  "levelXpTarget": 1852,
-  "yearlyXp": 49915,
-  "weeklyAvgXp": 2376.9,
+  "level": 62,
+  "levelXp": 187,
+  "levelXpTarget": 1910,
+  "yearlyXp": 50265,
+  "weeklyAvgXp": 2393.6,
   "activeWeeks": 21,
   "cptsStatus": "In progress",
   "badges": [
@@ -132,8 +132,8 @@
     },
     {
       "label": "Dec 7 - Dec 13",
-      "xp": 3470
+      "xp": 3820
     }
   ],
-  "updatedAt": "2026-12-11T12:07:35+00:00"
+  "updatedAt": "2026-12-12T05:57:28+00:00"
 }
