@@ -7,10 +7,10 @@
   "rank": "Master",
   "grade": "Grade 1 / 3",
   "level": 62,
-  "levelXp": 1487,
+  "levelXp": 1767,
   "levelXpTarget": 1910,
-  "yearlyXp": 51565,
-  "weeklyAvgXp": 2343.9,
+  "yearlyXp": 51845,
+  "weeklyAvgXp": 2356.6,
   "activeWeeks": 22,
   "cptsStatus": "In progress",
   "badges": [
@@ -136,8 +136,8 @@
     },
     {
       "label": "Dec 14 - Dec 20",
-      "xp": 650
+      "xp": 930
     }
   ],
-  "updatedAt": "2026-12-19T14:18:47+00:00"
+  "updatedAt": "2026-12-20T13:31:08+00:00"
 }
